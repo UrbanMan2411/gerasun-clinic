@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контакты — GERASUN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style id="gerasun-base">
+/* ========== GERASUN · base v2 (editorial) ========== */
+:root {
+  --green: #3E6B5A;
+  --green-dark: #2A4A3D;
+  --green-deep: #1F3A2F;
+  --green-soft: #6B8C7E;
+  --pink: #D99B95;
+  --pink-soft: #EBC6C2;
+  --pink-bg: #F5E4E1;
+  --pink-deep: #B87770;
+  --bg: #FFFFFF;
+  --bg-warm: #F4F2EF;
+  --bg-warm-2: #EBE7DF;
+  --bg-cream: #F8F4ED;
+  --text: #2C2C2C;
+  --text-muted: #6B6B68;
+  --line: #E4E0DA;
+  --line-strong: #C9C4BC;
+
+  --r-sm: 14px;
+  --r-md: 20px;
+  --r-lg: 28px;
+  --r-xl: 36px;
+
+  --shadow-sm: 0 2px 8px rgba(42, 74, 61, 0.06);
+  --shadow-md: 0 8px 24px rgba(42, 74, 61, 0.08);
+  --shadow-lg: 0 16px 48px rgba(42, 74, 61, 0.10);
+
+  --container: 1320px;
+  --pad: 32px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; border: 0; background: 0; cursor: pointer; color: inherit; }
+input, select, textarea { font: inherit; }
+
+.container { max-width: var(--container); margin: 0 auto; padding: 0 var(--pad); }
+.container.narrow { max-width: 1080px; }
+
+/* ===== Тип ===== */
+h1, h2, h3, h4 {
+  font-family: 'Manrope', sans-serif;
+  color: var(--green-deep);
+  margin: 0;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  font-weight: 600;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(44px, 6vw, 96px); }
+h2 { font-size: clamp(32px, 4.6vw, 64px); letter-spacing: -0.028em; }
+h3 { font-size: clamp(22px, 2.1vw, 28px); letter-spacing: -0.018em; line-height: 1.12; }
+h4 { font-size: 18px; letter-spacing: -0.01em; line-height: 1.25; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+.lead { font-size: clamp(16px, 1.3vw, 19px); color: var(--text-muted); line-height: 1.52; }
+.serif {
+  font-family: 'Instrument Serif', 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.accent { color: var(--pink-deep); }
+.muted { color: var(--text-muted); }
+
+/* мини-надпись с точкой и нумером */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--green);
+}
+.eyebrow::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pink);
+}
+.eyebrow.num::after {
+  content: attr(data-num);
+  font-family: 'Instrument Serif', serif; font-style: italic;
+  font-size: 16px; color: var(--text-muted); letter-spacing: 0;
+  font-weight: 400; text-transform: none;
+  margin-left: 4px;
+}
+
+/* секционные §-метки */
+.sec-label {
+  display: flex; align-items: baseline; gap: 14px;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--green-dark);
+}
+.sec-label__num {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic; font-weight: 400;
+  font-size: 22px; color: var(--pink-deep); letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ===== Кнопки ===== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.005em;
+  transition: background .2s, color .2s, transform .15s, box-shadow .2s, border-color .2s;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.btn-primary { background: var(--pink); color: #fff; }
+.btn-primary:hover { background: var(--pink-deep); box-shadow: 0 12px 24px rgba(184,119,112,0.25); }
+.btn-primary:active { transform: translateY(1px); }
+.btn-ghost { background: transparent; color: var(--green-dark); border-color: var(--line-strong); }
+.btn-ghost:hover { background: var(--bg-warm); border-color: var(--green-dark); }
+.btn-dark { background: var(--green-deep); color: #fff; }
+.btn-dark:hover { background: var(--green-dark); }
+.btn-lg { padding: 18px 32px; font-size: 16px; }
+.btn-xl { padding: 22px 38px; font-size: 17px; }
+.btn-sm { padding: 10px 18px; font-size: 14px; }
+.btn-arrow::after { content: "→"; font-size: 17px; transform: translateY(-1px); }
+
+.link {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--green); font-weight: 600;
+  border-bottom: 1.5px solid transparent;
+  transition: border-color .2s, color .2s;
+}
+.link:hover { color: var(--green-dark); border-bottom-color: var(--green); }
+.link::after { content: "→"; transition: transform .2s; }
+.link:hover::after { transform: translateX(3px); }
+
+/* ===== Top ribbon (бегущая строка) ===== */
+.top-ribbon {
+  background: var(--green-deep);
+  color: rgba(255,255,255,0.85);
+  font-size: 13px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.top-ribbon__track {
+  display: flex; gap: 56px;
+  white-space: nowrap;
+  padding: 11px 0;
+  animation: ribbon 38s linear infinite;
+}
+.top-ribbon__track span { display: inline-flex; align-items: center; gap: 12px; }
+.top-ribbon__track em {
+  font-style: normal; color: var(--pink-soft); font-weight: 600;
+}
+.top-ribbon__track .dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--pink); display: inline-block;
+}
+@keyframes ribbon {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ===== Header ===== */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: saturate(140%) blur(12px);
+  -webkit-backdrop-filter: saturate(140%) blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header__inner { display: flex; align-items: center; gap: 32px; padding: 18px 0; }
+.logo {
+  display: flex; align-items: center; gap: 12px;
+  color: var(--green-deep);
+}
+.logo__mark { width: 40px; height: 40px; }
+.logo__text {
+  font-weight: 700; font-size: 22px; letter-spacing: 0.06em;
+  color: var(--green-deep); line-height: 1;
+}
+.logo__sub {
+  font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--green); margin-top: 4px; line-height: 1;
+}
+.nav { display: flex; gap: 28px; margin-left: 24px; }
+.nav a {
+  font-size: 15px; font-weight: 500; color: var(--text);
+  padding: 8px 0; position: relative; transition: color .2s;
+}
+.nav a:hover { color: var(--green); }
+.nav a.active { color: var(--green-deep); }
+.nav a.active::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+  height: 2px; background: var(--pink); border-radius: 2px;
+}
+.header-right { margin-left: auto; display: flex; align-items: center; gap: 18px; }
+.header-phone {
+  display: flex; flex-direction: column; align-items: flex-end;
+  font-size: 15px; font-weight: 600; color: var(--green-deep); line-height: 1.15;
+}
+.header-phone span { font-size: 11px; color: var(--text-muted); font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+.socials { display: flex; gap: 8px; }
+.social {
+  width: 36px; height: 36px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; border: 1px solid var(--line);
+  color: var(--green-deep);
+  transition: background .2s, border-color .2s, color .2s;
+}
+.social:hover { background: var(--green-deep); color: #fff; border-color: var(--green-deep); }
+.social svg { width: 16px; height: 16px; }
+.burger { display: none; }
+
+/* ===== Footer ===== */
+.site-footer {
+  background: var(--green-deep);
+  color: rgba(255,255,255,0.85);
+  padding: 100px 0 32px;
+  margin-top: 120px;
+  position: relative;
+  overflow: hidden;
+}
+.site-footer__giant {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: clamp(80px, 18vw, 280px);
+  letter-spacing: 0.02em;
+  color: rgba(255,255,255,0.04);
+  line-height: 0.85;
+  pointer-events: none;
+  user-select: none;
+  position: absolute;
+  bottom: -28px; left: 50%; transform: translateX(-50%);
+  white-space: nowrap;
+}
+.site-footer h4 {
+  color: #fff; font-size: 13px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 18px;
+  opacity: 0.55;
+}
+.site-footer a { color: rgba(255,255,255,0.85); }
+.site-footer a:hover { color: var(--pink-soft); }
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 56px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  position: relative; z-index: 1;
+}
+.footer-logo { color: #fff; margin-bottom: 24px; }
+.footer-logo .logo__text { color: #fff; font-size: 26px; }
+.footer-logo .logo__sub { color: var(--pink-soft); }
+.footer-about { font-size: 14.5px; line-height: 1.6; opacity: 0.7; max-width: 360px; }
+.footer-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.footer-list li { font-size: 15px; }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 20px; padding-top: 28px;
+  font-size: 12.5px; opacity: 0.55;
+  position: relative; z-index: 1;
+}
+.footer-bottom a { border-bottom: 1px dotted rgba(255,255,255,0.35); }
+.footer-socials .social { border-color: rgba(255,255,255,0.2); color: #fff; }
+.footer-socials .social:hover { background: var(--pink); border-color: var(--pink); color: #fff; }
+
+/* ===== Section common ===== */
+section { padding: 120px 0; position: relative; }
+section.tight { padding: 72px 0; }
+.section-head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 32px; margin-bottom: 56px;
+}
+.section-head__left { max-width: 760px; }
+.section-head h2 { margin-top: 18px; }
+
+/* ===== Cards ===== */
+.card {
+  background: var(--bg);
+  border-radius: var(--r-lg);
+  padding: 28px;
+  transition: box-shadow .25s, transform .25s, border-color .25s;
+  border: 1px solid var(--line);
+}
+.card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); border-color: transparent; }
+
+/* ===== Forms ===== */
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label {
+  font-size: 13px; font-weight: 600; color: var(--green-deep);
+  letter-spacing: 0.02em;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%; padding: 14px 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: #fff; font-size: 15px; color: var(--text);
+  transition: border-color .2s, box-shadow .2s;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none; border-color: var(--green);
+  box-shadow: 0 0 0 4px rgba(62,107,90,0.08);
+}
+.field textarea { resize: vertical; min-height: 96px; }
+.checkbox {
+  display: flex; gap: 12px; align-items: flex-start;
+  font-size: 13px; color: var(--text-muted); line-height: 1.5;
+  cursor: pointer;
+}
+.checkbox input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--green); flex-shrink: 0; }
+.checkbox a { color: var(--green); border-bottom: 1px solid var(--green); }
+
+/* ===== Page hero для внутренних ===== */
+.page-hero { padding: 56px 0 32px; position: relative; }
+.page-hero .crumbs { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; }
+.page-hero .crumbs a { color: var(--green); }
+.page-hero .crumbs a:hover { text-decoration: underline; }
+.page-hero h1 { font-size: clamp(40px, 5vw, 84px); margin-bottom: 20px; }
+.page-hero .lead { max-width: 720px; }
+.page-hero__deco {
+  position: absolute; right: 32px; top: 60px;
+  width: 180px; opacity: 0.5; pointer-events: none;
+}
+
+/* ===== декоративный лотос ===== */
+.lotus-mark { display: inline-block; vertical-align: middle; }
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .nav { display: none; }
+  .burger {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid var(--line);
+    margin-left: auto;
+  }
+  .burger svg { width: 18px; height: 18px; }
+  .header-right { margin-left: 0; gap: 12px; }
+  .header-phone, .socials { display: none; }
+  .header-right .btn { display: none; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  section { padding: 80px 0; }
+  .page-hero__deco { display: none; }
+}
+@media (max-width: 720px) {
+  :root { --pad: 20px; }
+  section { padding: 64px 0; }
+  .section-head { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 36px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+
+</style>
+<style>
+  /* контакты + карта */
+  .contacts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 40px;
+    align-items: stretch;
+  }
+  .contact-card {
+    background: var(--bg-warm);
+    border-radius: var(--r-lg);
+    padding: 40px;
+    display: flex; flex-direction: column; gap: 28px;
+  }
+  .contact-item { display: grid; grid-template-columns: 44px 1fr; gap: 18px; }
+  .contact-item__icon {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--green-dark);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .contact-item__label {
+    font-size: 12px; font-weight: 600; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px;
+  }
+  .contact-item__value {
+    font-size: 17px; color: var(--green-dark); font-weight: 600;
+    line-height: 1.4;
+  }
+  .contact-item__value a { transition: color .2s; }
+  .contact-item__value a:hover { color: var(--green); }
+  .contact-item__sub { font-size: 13.5px; color: var(--text-muted); margin-top: 4px; line-height: 1.45; }
+
+  .contacts-socials { display: flex; gap: 10px; padding-top: 8px; }
+  .contacts-socials .social {
+    width: 44px; height: 44px; background: #fff;
+  }
+
+  .map-card {
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    position: relative;
+    min-height: 480px;
+    background: #DCE6E0;
+  }
+  /* стилизованная карта-плейсхолдер */
+  .map-svg { width: 100%; height: 100%; min-height: 480px; display: block; }
+  .map-pin-card {
+    position: absolute; left: 24px; bottom: 24px;
+    background: #fff; border-radius: 18px;
+    padding: 20px 24px;
+    box-shadow: var(--shadow-lg);
+    max-width: 320px;
+    display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: center;
+  }
+  .map-pin-card__pin {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--pink);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+  }
+  .map-pin-card__title { font-size: 14px; font-weight: 600; color: var(--green-dark); margin-bottom: 2px; }
+  .map-pin-card__sub { font-size: 13px; color: var(--text-muted); }
+  .map-controls {
+    position: absolute; top: 16px; right: 16px;
+    display: grid; gap: 6px;
+  }
+  .map-control {
+    width: 38px; height: 38px;
+    background: #fff;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow-sm);
+    color: var(--green-dark);
+    font-size: 18px; font-weight: 500;
+    cursor: pointer;
+  }
+
+  /* booking section */
+  .booking-section { padding: 96px 0; }
+  .booking-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .booking-intro h2 { margin-bottom: 20px; }
+  .booking-intro p { color: var(--text-muted); font-size: 16px; line-height: 1.6; max-width: 440px; }
+
+  .booking-features {
+    list-style: none; padding: 0; margin: 32px 0 0;
+    display: grid; gap: 18px;
+  }
+  .booking-features li {
+    display: grid; grid-template-columns: 32px 1fr; gap: 14px;
+    align-items: flex-start;
+    font-size: 15px; color: var(--text);
+  }
+  .booking-features li svg {
+    width: 22px; height: 22px; color: var(--green);
+    background: var(--pink-bg); padding: 5px; border-radius: 50%;
+    margin-top: 1px;
+  }
+  .booking-features strong { display: block; color: var(--green-dark); font-weight: 600; margin-bottom: 2px; }
+
+  .booking-form {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 40px;
+    display: grid; gap: 18px;
+    position: relative;
+    box-shadow: var(--shadow-sm);
+  }
+  .booking-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* "слоты времени" */
+  .time-slots {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 4px;
+  }
+  .time-slot {
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    font-size: 13.5px; font-weight: 500;
+    color: var(--green-dark);
+    cursor: pointer;
+    transition: background .2s, border-color .2s, color .2s;
+    background: #fff;
+  }
+  .time-slot:hover { border-color: var(--green); }
+  .time-slot.active { background: var(--green-dark); color: #fff; border-color: var(--green-dark); }
+  .time-slot.disabled { color: var(--text-muted); opacity: 0.5; cursor: not-allowed; text-decoration: line-through; }
+
+  .booking-submit { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .booking-submit small { font-size: 12px; color: var(--text-muted); }
+
+  /* hours block */
+  .hours-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 24px;
+  }
+  .hours-card h4 { margin-bottom: 14px; font-size: 16px; }
+  .hours-card ul { list-style: none; padding: 0; margin: 0; }
+  .hours-card li {
+    display: flex; justify-content: space-between; padding: 8px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 14.5px;
+  }
+  .hours-card li:last-child { border-bottom: 0; }
+  .hours-card li span:first-child { color: var(--text-muted); }
+  .hours-card li span:last-child { color: var(--green-dark); font-weight: 600; }
+
+  @media (max-width: 1024px) {
+    .contacts-grid { grid-template-columns: 1fr; }
+    .booking-grid { grid-template-columns: 1fr; gap: 40px; }
+    .booking-form { padding: 28px; }
+  }
+  @media (max-width: 720px) {
+    .booking-form__row { grid-template-columns: 1fr; }
+    .map-pin-card { left: 14px; right: 14px; bottom: 14px; max-width: none; }
+    .booking-submit { flex-direction: column; align-items: stretch; }
+    .booking-submit .btn { width: 100%; }
+  }
+</style>
+</head>
+<body data-page="contacts">
+
+<header id="gs-header"></header>
+
+<main>
+  <section class="page-hero" data-screen-label="Page hero">
+    <div class="container">
+      <div class="crumbs"><a href="index.html">Главная</a> &nbsp;/&nbsp; Контакты</div>
+      <span class="eyebrow">Найти и записаться</span>
+      <h1 style="margin-top:14px;">Контакты <span class="serif">клиники</span></h1>
+      <p class="lead">Мы&nbsp;принимаем по&nbsp;записи в&nbsp;Казани, на&nbsp;ул.&nbsp;Баки Урманче,&nbsp;5 (1&nbsp;этаж). Запишитесь через форму ниже, позвоните в&nbsp;регистратуру или напишите нам в&nbsp;WhatsApp / Telegram&nbsp;— ответим в&nbsp;часы работы клиники.</p>
+    </div>
+  </section>
+
+  <section style="padding-top: 8px; padding-bottom: 0;" data-screen-label="Контактная информация и карта">
+    <div class="container">
+      <div class="contacts-grid">
+
+        <!-- Контактная карточка -->
+        <div class="contact-card">
+          <div class="contact-item">
+            <div class="contact-item__icon">
+              <svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12z"/><circle cx="11" cy="9" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-item__label">Адрес</div>
+              <div class="contact-item__value">420064, г.&nbsp;Казань,<br>ул.&nbsp;Баки Урманче,&nbsp;5, 1&nbsp;этаж</div>
+              <div class="contact-item__sub">Удобный заезд во&nbsp;дворе, парковка для&nbsp;пациентов рядом со&nbsp;входом.</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item__icon">
+              <svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c0-1 1-2 2-2h2l2 5-2 1c1 3 3 5 6 6l1-2 5 2v2c0 1-1 2-2 2-9 0-16-7-16-14z"/></svg>
+            </div>
+            <div>
+              <div class="contact-item__label">Телефон · WhatsApp · Telegram</div>
+              <div class="contact-item__value"><a href="tel:+79969050590">+7 (996) 905-05-90</a></div>
+              <div class="contact-item__sub">Запись, справки, вопросы по&nbsp;стоимости. Этот же&nbsp;номер — в&nbsp;<a href="https://wa.me/79969050590" style="color:var(--green); border-bottom:1px dotted var(--green);">WhatsApp</a> и&nbsp;<a href="https://t.me/+79969050590" style="color:var(--green); border-bottom:1px dotted var(--green);">Telegram</a>.</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item__icon">
+              <svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="18" height="14" rx="2"/><path d="M2 6l9 6 9-6"/></svg>
+            </div>
+            <div>
+              <div class="contact-item__label">Email</div>
+              <div class="contact-item__value"><a href="mailto:mcgera2103@mail.ru">mcgera2103@mail.ru</a></div>
+              <div class="contact-item__sub">Для&nbsp;документов, договоров и&nbsp;юридических вопросов.</div>
+            </div>
+          </div>
+
+          <div class="hours-card">
+            <h4>Часы работы клиники</h4>
+            <ul>
+              <li><span>Понедельник&nbsp;– пятница</span><span>07:00&nbsp;– 20:00</span></li>
+              <li><span>Суббота</span><span>08:00&nbsp;– 15:00</span></li>
+              <li><span>Воскресенье</span><span>выходной</span></li>
+              <li><span>Праздничные дни</span><span>по&nbsp;графику</span></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="contact-item__label" style="margin-bottom: 12px;">Мы&nbsp;в&nbsp;соцсетях</div>
+            <div class="contacts-socials">
+              <a href="#" class="social" aria-label="ВКонтакте">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.785 16.241s.288-.032.435-.193c.135-.148.13-.425.13-.425s-.018-1.305.585-1.499c.595-.191 1.358 1.27 2.167 1.83.612.423 1.077.33 1.077.33l2.16-.03s1.13-.07.594-.97c-.044-.073-.312-.66-1.605-1.871-1.354-1.27-1.172-1.065.46-3.27.992-1.343 1.39-2.159 1.265-2.508-.118-.332-.846-.244-.846-.244l-2.43.016s-.18-.025-.314.056c-.13.08-.214.265-.214.265s-.385 1.04-.9 1.923c-1.084 1.866-1.519 1.964-1.696 1.847-.413-.273-.31-1.084-.31-1.66 0-1.798.27-2.548-.52-2.74-.262-.065-.456-.107-1.127-.114-.86-.009-1.59.003-2.001.207-.274.135-.485.437-.357.454.16.022.522.099.713.363.247.34.238 1.105.238 1.105s.142 2.105-.331 2.367c-.325.18-.77-.187-1.737-1.882-.495-.866-.87-1.825-.87-1.825s-.072-.179-.2-.275a.985.985 0 0 0-.371-.155l-2.31.015s-.346.01-.474.162c-.113.135-.009.413-.009.413s1.81 4.27 3.858 6.422c1.88 1.973 4.014 1.843 4.014 1.843h.965z"/></svg>
+              </a>
+              <a href="#" class="social" aria-label="Telegram">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.94 4.34a1 1 0 0 0-1.13-.18L2.91 11.5a1 1 0 0 0 .05 1.85l3.81 1.36 1.6 5.13a1 1 0 0 0 1.66.43l2.6-2.34 4.2 3.07a1 1 0 0 0 1.57-.55l3.6-15.18a1 1 0 0 0-.06-.93Zm-5.4 13.16-4.3-3.14a1 1 0 0 0-1.26.05l-1.43 1.29.45-2.6 7.9-7.13c.16-.15-.05-.4-.24-.29l-9.78 5.8-2.7-.96 13.96-5.5Z"/></svg>
+              </a>
+              <a href="#" class="social" aria-label="WhatsApp">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.4 14.4c-.3-.15-1.78-.88-2.06-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.96 1.18-.18.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.18-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51-.18 0-.38-.02-.58-.02-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5 0 1.47 1.08 2.9 1.23 3.1.15.2 2.12 3.23 5.13 4.53.72.31 1.28.5 1.71.64.72.23 1.37.2 1.88.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.07-.13-.27-.2-.57-.35zM11.99 21.8h-.01a9.8 9.8 0 0 1-5-1.36l-.36-.21-3.71.97.99-3.62-.23-.37a9.78 9.78 0 1 1 18.16-5.21A9.79 9.79 0 0 1 12 21.8Zm8.31-18.1A11.78 11.78 0 0 0 12 .1C5.5.1.18 5.42.18 11.93a11.8 11.8 0 0 0 1.58 5.91L.05 23.9l6.2-1.62a11.78 11.78 0 0 0 5.74 1.47h.01c6.5 0 11.83-5.32 11.83-11.83a11.74 11.74 0 0 0-3.51-8.32Z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Карта-плейсхолдер -->
+        <div class="map-card" aria-label="Карта расположения клиники (плейсхолдер)">
+          <svg class="map-svg" viewBox="0 0 700 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <!-- основа карты -->
+            <rect width="700" height="600" fill="#E5EBE7"/>
+            <!-- зеленые парки -->
+            <path d="M-20 380 Q 100 320 220 360 T 480 340 T 750 360 L 750 600 L -20 600 Z" fill="#C9D9CC"/>
+            <ellipse cx="120" cy="120" rx="80" ry="50" fill="#C9D9CC"/>
+            <ellipse cx="560" cy="130" rx="60" ry="42" fill="#C9D9CC"/>
+            <!-- река -->
+            <path d="M-20 250 Q 200 220 360 260 T 750 245 L 750 290 Q 540 310 360 290 T -20 295 Z" fill="#BCD1D8"/>
+            <!-- кварталы -->
+            <g fill="#fff" opacity="0.9">
+              <rect x="80" y="380" width="80" height="60" rx="6"/>
+              <rect x="180" y="390" width="60" height="55" rx="6"/>
+              <rect x="260" y="380" width="90" height="65" rx="6"/>
+              <rect x="80" y="470" width="100" height="50" rx="6"/>
+              <rect x="200" y="475" width="80" height="55" rx="6"/>
+              <rect x="300" y="470" width="60" height="55" rx="6"/>
+              <rect x="430" y="380" width="70" height="60" rx="6"/>
+              <rect x="520" y="380" width="80" height="60" rx="6"/>
+              <rect x="430" y="465" width="90" height="55" rx="6"/>
+              <rect x="540" y="465" width="60" height="55" rx="6"/>
+              <rect x="100" y="130" width="100" height="50" rx="6"/>
+              <rect x="220" y="130" width="80" height="65" rx="6"/>
+              <rect x="450" y="140" width="90" height="55" rx="6"/>
+            </g>
+            <!-- дороги -->
+            <g stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round">
+              <line x1="0" y1="450" x2="700" y2="450"/>
+              <line x1="380" y1="0" x2="380" y2="600"/>
+              <line x1="0" y1="200" x2="700" y2="200"/>
+            </g>
+            <!-- пин -->
+            <g transform="translate(380 380)">
+              <circle r="48" fill="#D99B95" opacity="0.18"/>
+              <circle r="32" fill="#D99B95" opacity="0.3"/>
+            </g>
+            <g transform="translate(380 360)">
+              <path d="M 0 -30 C -16 -30 -28 -18 -28 -2 C -28 18 0 40 0 40 C 0 40 28 18 28 -2 C 28 -18 16 -30 0 -30 Z" fill="#D99B95"/>
+              <circle cx="0" cy="-2" r="9" fill="#fff"/>
+            </g>
+          </svg>
+
+          <div class="map-controls">
+            <div class="map-control" aria-label="Приблизить">+</div>
+            <div class="map-control" aria-label="Отдалить">−</div>
+          </div>
+
+          <div class="map-pin-card">
+            <div class="map-pin-card__pin">
+              <svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12z"/><circle cx="11" cy="9" r="3"/></svg>
+            </div>
+            <div>
+              <div class="map-pin-card__title">МЦ «ГЕРАСУН»</div>
+              <div class="map-pin-card__sub">ул.&nbsp;Баки Урманче,&nbsp;5 · 1&nbsp;этаж</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BOOKING FORM ========== -->
+  <section class="booking-section" id="booking" data-screen-label="Запись на приём">
+    <div class="container">
+      <div class="booking-grid">
+
+        <div class="booking-intro">
+          <span class="eyebrow">Запись на&nbsp;приём</span>
+          <h2 style="margin-top: 14px;">Заполните форму — администратор подтвердит запись в&nbsp;течение 15&nbsp;минут</h2>
+          <p>Если вы&nbsp;не&nbsp;уверены, к&nbsp;какому именно специалисту записаться, оставьте поле «Услуга» в&nbsp;любом значении — мы&nbsp;поможем сориентироваться по&nbsp;телефону.</p>
+
+          <ul class="booking-features">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg>
+              <div><strong>15&nbsp;минут на&nbsp;подтверждение</strong>Перезваниваем в&nbsp;рабочие часы клиники, в&nbsp;нерабочие — в&nbsp;первой половине следующего дня.</div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg>
+              <div><strong>Запись без&nbsp;предоплаты</strong>Оплата уже&nbsp;на&nbsp;приёме, наличными или картой. Запись можно отменить или перенести в&nbsp;любой момент.</div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg>
+              <div><strong>Гибкое время</strong>Будни — с&nbsp;07:00 до&nbsp;20:00, суббота — до&nbsp;15:00. Можно подобрать удобное окно по&nbsp;дороге на&nbsp;работу или после.</div>
+            </li>
+          </ul>
+        </div>
+
+        <form class="booking-form" onsubmit="event.preventDefault(); this.querySelector('.booking-success').style.display='flex'; this.querySelector('.booking-form__body').style.display='none';">
+          <div class="booking-form__body" style="display:grid; gap: 18px;">
+            <div class="field">
+              <label for="bf-name">ФИО</label>
+              <input id="bf-name" type="text" placeholder="Иванова Анна Викторовна" required>
+            </div>
+            <div class="booking-form__row">
+              <div class="field">
+                <label for="bf-phone">Телефон</label>
+                <input id="bf-phone" type="tel" placeholder="+7 (___) ___-__-__" required>
+              </div>
+              <div class="field">
+                <label for="bf-svc">Услуга или направление</label>
+                <select id="bf-svc">
+                  <option value="">Помогите выбрать</option>
+                  <optgroup label="Гинекология и акушерство">
+                    <option>Первичный приём акушера-гинеколога</option>
+                    <option>Планирование беременности</option>
+                    <option>Ведение беременности</option>
+                    <option>Кольпоскопия</option>
+                  </optgroup>
+                  <optgroup label="УЗИ-диагностика">
+                    <option>УЗИ органов брюшной полости</option>
+                    <option>УЗИ брюшной полости + почки</option>
+                    <option>Комплекс «Женское здоровье» (малый таз + грудь + щитовидка)</option>
+                    <option>УЗИ молочных желёз</option>
+                    <option>УЗИ щитовидной железы</option>
+                  </optgroup>
+                  <optgroup label="Другие направления">
+                    <option>Ревматология</option>
+                    <option>Гастроэнтерология</option>
+                    <option>Кардиология</option>
+                    <option>Клиническая психология</option>
+                  </optgroup>
+                </select>
+              </div>
+            </div>
+
+            <div class="booking-form__row">
+              <div class="field">
+                <label for="bf-date">Желаемая дата</label>
+                <input id="bf-date" type="date" required>
+              </div>
+              <div class="field">
+                <label>Удобное время</label>
+                <div class="time-slots" id="time-slots">
+                  <button type="button" class="time-slot">09:00</button>
+                  <button type="button" class="time-slot">10:30</button>
+                  <button type="button" class="time-slot active">11:30</button>
+                  <button type="button" class="time-slot disabled">13:00</button>
+                  <button type="button" class="time-slot">14:30</button>
+                  <button type="button" class="time-slot">16:00</button>
+                  <button type="button" class="time-slot">17:30</button>
+                  <button type="button" class="time-slot">19:00</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="bf-note">Комментарий (необязательно)</label>
+              <textarea id="bf-note" placeholder="Например: «Хочу записаться на повторный приём к Диляре Мусавировне»"></textarea>
+            </div>
+
+            <label class="checkbox">
+              <input type="checkbox" required>
+              <span>Я&nbsp;даю согласие на&nbsp;<a href="documents.html#privacy">обработку моих персональных данных</a> в&nbsp;соответствии с&nbsp;политикой клиники и&nbsp;законом &#8470;&nbsp;152-ФЗ.</span>
+            </label>
+
+            <div class="booking-submit">
+              <small>Поля, отмеченные обязательно, нужны нам, чтобы перезвонить и&nbsp;подтвердить запись.</small>
+              <button type="submit" class="btn btn-primary btn-lg btn-arrow">Записаться на&nbsp;приём</button>
+            </div>
+          </div>
+
+          <!-- success state -->
+          <div class="booking-success" style="display:none; flex-direction:column; align-items:center; text-align:center; gap:18px; padding: 40px 20px;">
+            <div style="width:80px; height:80px; border-radius:50%; background: var(--pink-bg); display:flex; align-items:center; justify-content:center; color: var(--green-dark);">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg>
+            </div>
+            <h3 style="margin:0;">Спасибо! Заявка отправлена</h3>
+            <p style="color: var(--text-muted); max-width: 380px; margin: 0;">Администратор перезвонит в&nbsp;течение 15&nbsp;минут на&nbsp;указанный номер, подтвердит дату и&nbsp;ответит на&nbsp;вопросы по&nbsp;стоимости.</p>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="gs-footer"></footer>
+<script>
+/* GERASUN · partials v2 — top ribbon, header, footer */
+(function () {
+  const page = document.body.dataset.page || "";
+
+  const logoSVG = `
+    <svg class="logo__mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <g>
+        <ellipse cx="24" cy="14" rx="5.2" ry="9" fill="#D99B95"/>
+        <ellipse cx="24" cy="14" rx="5.2" ry="9" fill="#D99B95" transform="rotate(72 24 24)"/>
+        <ellipse cx="24" cy="14" rx="5.2" ry="9" fill="#D99B95" transform="rotate(144 24 24)"/>
+        <ellipse cx="24" cy="14" rx="5.2" ry="9" fill="#D99B95" transform="rotate(216 24 24)"/>
+        <ellipse cx="24" cy="14" rx="5.2" ry="9" fill="#D99B95" transform="rotate(288 24 24)"/>
+        <circle cx="24" cy="24" r="3.2" fill="#3E6B5A"/>
+      </g>
+    </svg>`;
+
+  const logo = `
+    <a href="index.html" class="logo" aria-label="GERASUN — медицинский центр">
+      ${logoSVG}
+      <div>
+        <div class="logo__text">GERASUN</div>
+        <div class="logo__sub">медицинский центр</div>
+      </div>
+    </a>`;
+
+  const isActive = (n) => page === n ? "active" : "";
+  const navItems = [
+    { name: "services", label: "Услуги и цены", href: "services.html" },
+    { name: "doctors", label: "Врачи", href: "doctors.html" },
+    { name: "documents", label: "Документы", href: "documents.html" },
+    { name: "contacts", label: "Контакты", href: "contacts.html" },
+  ];
+  const nav = `
+    <nav class="nav" aria-label="Главное меню">
+      ${navItems.map(i => `<a href="${i.href}" class="${isActive(i.name)}">${i.label}</a>`).join("")}
+    </nav>`;
+
+  const socialIcons = {
+    vk: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.785 16.241s.288-.032.435-.193c.135-.148.13-.425.13-.425s-.018-1.305.585-1.499c.595-.191 1.358 1.27 2.167 1.83.612.423 1.077.33 1.077.33l2.16-.03s1.13-.07.594-.97c-.044-.073-.312-.66-1.605-1.871-1.354-1.27-1.172-1.065.46-3.27.992-1.343 1.39-2.159 1.265-2.508-.118-.332-.846-.244-.846-.244l-2.43.016s-.18-.025-.314.056c-.13.08-.214.265-.214.265s-.385 1.04-.9 1.923c-1.084 1.866-1.519 1.964-1.696 1.847-.413-.273-.31-1.084-.31-1.66 0-1.798.27-2.548-.52-2.74-.262-.065-.456-.107-1.127-.114-.86-.009-1.59.003-2.001.207-.274.135-.485.437-.357.454.16.022.522.099.713.363.247.34.238 1.105.238 1.105s.142 2.105-.331 2.367c-.325.18-.77-.187-1.737-1.882-.495-.866-.87-1.825-.87-1.825s-.072-.179-.2-.275a.985.985 0 0 0-.371-.155l-2.31.015s-.346.01-.474.162c-.113.135-.009.413-.009.413s1.81 4.27 3.858 6.422c1.88 1.973 4.014 1.843 4.014 1.843h.965Z"/></svg>`,
+    tg: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.34a1 1 0 0 0-1.13-.18L2.91 11.5a1 1 0 0 0 .05 1.85l3.81 1.36 1.6 5.13a1 1 0 0 0 1.66.43l2.6-2.34 4.2 3.07a1 1 0 0 0 1.57-.55l3.6-15.18a1 1 0 0 0-.06-.93Zm-5.4 13.16-4.3-3.14a1 1 0 0 0-1.26.05l-1.43 1.29.45-2.6 7.9-7.13c.16-.15-.05-.4-.24-.29l-9.78 5.8-2.7-.96 13.96-5.5Z"/></svg>`,
+    wa: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.4 14.4c-.3-.15-1.78-.88-2.06-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.96 1.18-.18.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.18-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51-.18 0-.38-.02-.58-.02-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5 0 1.47 1.08 2.9 1.23 3.1.15.2 2.12 3.23 5.13 4.53.72.31 1.28.5 1.71.64.72.23 1.37.2 1.88.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.07-.13-.27-.2-.57-.35Zm-5.4 7.4h-.01a9.8 9.8 0 0 1-5-1.36l-.36-.21-3.71.97.99-3.62-.23-.37a9.78 9.78 0 1 1 18.16-5.21A9.79 9.79 0 0 1 12 21.8Zm8.31-18.1A11.78 11.78 0 0 0 12 .1C5.5.1.18 5.42.18 11.93a11.8 11.8 0 0 0 1.58 5.91L.05 23.9l6.2-1.62a11.78 11.78 0 0 0 5.74 1.47h.01c6.5 0 11.83-5.32 11.83-11.83a11.74 11.74 0 0 0-3.51-8.32Z"/></svg>`
+  };
+  const socials = `
+    <div class="socials" aria-label="Социальные сети">
+      <a href="#" class="social" aria-label="ВКонтакте">${socialIcons.vk}</a>
+      <a href="#" class="social" aria-label="Telegram">${socialIcons.tg}</a>
+      <a href="#" class="social" aria-label="WhatsApp">${socialIcons.wa}</a>
+    </div>`;
+
+  // Бегущая строка над шапкой
+  const ribbonItems = [
+    `<span><span class="dot"></span>Сегодня свободно: <em>Мусина Д. М. — 14:30, 17:00</em></span>`,
+    `<span>Латыпова Г. Р. — <em>11:30, 15:00</em></span>`,
+    `<span>Мингатина Л. И. — <em>10:00, 13:30</em></span>`,
+    `<span>Исламова А. Ф. — <em>16:00, 18:30</em></span>`,
+    `<span>Психолог Галиева — <em>онлайн 19:00</em></span>`,
+    `<span><span class="dot"></span>Запись и справки: <em>+7 (996) 905-05-90</em></span>`,
+  ];
+  const ribbonTrack = ribbonItems.concat(ribbonItems).join("");
+
+  const ribbon = `
+    <div class="top-ribbon" aria-hidden="true">
+      <div class="top-ribbon__track">${ribbonTrack}</div>
+    </div>`;
+
+  const header = `
+    ${ribbon}
+    <header class="site-header" data-screen-label="Header">
+      <div class="container site-header__inner">
+        ${logo}
+        ${nav}
+        <div class="header-right">
+          <div class="header-phone">
+            <span>регистратура</span>
+            +7 (996) 905-05-90
+          </div>
+          ${socials}
+          <a href="contacts.html#booking" class="btn btn-primary">Записаться на приём</a>
+          <button class="burger" aria-label="Меню">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>`;
+
+  const footer = `
+    <footer class="site-footer" data-screen-label="Footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="index.html" class="logo footer-logo">
+              ${logoSVG}
+              <div>
+                <div class="logo__text">GERASUN</div>
+                <div class="logo__sub">медицинский центр</div>
+              </div>
+            </a>
+            <p class="footer-about">Многопрофильная клиника в&nbsp;Казани. Гинекология, УЗИ-диагностика, ревматология, гастроэнтерология, кардиология и&nbsp;клиническая психология — в&nbsp;одном спокойном месте.</p>
+            <div class="footer-socials socials" style="margin-top:22px;">
+              <a href="#" class="social" aria-label="ВКонтакте">${socialIcons.vk}</a>
+              <a href="#" class="social" aria-label="Telegram">${socialIcons.tg}</a>
+              <a href="#" class="social" aria-label="WhatsApp">${socialIcons.wa}</a>
+            </div>
+          </div>
+          <div>
+            <h4>Клиника</h4>
+            <ul class="footer-list">
+              <li><a href="services.html">Услуги и цены</a></li>
+              <li><a href="doctors.html">Врачи</a></li>
+              <li><a href="documents.html">Документы</a></li>
+              <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Контакты</h4>
+            <ul class="footer-list">
+              <li>г. Казань,<br>ул. Баки Урманче, 5</li>
+              <li><a href="tel:+79969050590">+7 (996) 905-05-90</a></li>
+              <li><a href="mailto:mcgera2103@mail.ru">mcgera2103@mail.ru</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Часы работы</h4>
+            <ul class="footer-list">
+              <li>Пн&nbsp;– Пт<br>07:00 – 20:00</li>
+              <li>Суббота<br>08:00 – 15:00</li>
+              <li>Воскресенье<br>выходной</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div>© ООО «ГЕРАСУН» · Медицинская лицензия выдана Министерством здравоохранения РТ</div>
+          <div style="display:flex; gap:24px; flex-wrap: wrap;">
+            <a href="documents.html">Документы</a>
+            <a href="documents.html#privacy">Политика обработки персональных данных</a>
+          </div>
+        </div>
+        <div class="site-footer__giant">GERASUN</div>
+      </div>
+    </footer>`;
+
+  const headerSlot = document.getElementById("gs-header");
+  const footerSlot = document.getElementById("gs-footer");
+  if (headerSlot) headerSlot.outerHTML = header;
+  if (footerSlot) footerSlot.outerHTML = footer;
+})();
+
+</script>
+<script>
+  // time-slot toggle
+  document.querySelectorAll('#time-slots .time-slot').forEach(s => {
+    s.addEventListener('click', () => {
+      if (s.classList.contains('disabled')) return;
+      document.querySelectorAll('#time-slots .time-slot').forEach(x => x.classList.remove('active'));
+      s.classList.add('active');
+    });
+  });
+  // дефолтная дата — завтра
+  const d = new Date(); d.setDate(d.getDate() + 1);
+  const iso = d.toISOString().slice(0,10);
+  const dateField = document.getElementById('bf-date');
+  if (dateField) dateField.value = iso;
+</script>
+</body>
+</html>
